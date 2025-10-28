@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Node.js Express Tutorial</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <nav>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/about">About</a></li>
+      </ul>
+    </nav>
+
+    <div class="container">
+      <h1>🚀 Welcome to Node.js & Express Tutorial</h1>
+      <p>
+        This is a complete tutorial project demonstrating Node.js and Express
+        features.
+      </p>
+
+      <section class="features">
+        <h2>What you'll learn:</h2>
+        <ul>
+          <li>Setting up Express server</li>
+          <li>Creating routes and endpoints</li>
+          <li>Handling GET, POST, PUT, DELETE requests</li>
+          <li>Serving static files</li>
+          <li>Building RESTful APIs</li>
+        </ul>
+      </section>
+
+      <section class="api-demo">
+        <h2>📡 User Management API Demo</h2>
+
+        <div class="api-section">
+          <h3>All Users</h3>
+          <button onclick="fetchUsers()">Get All Users</button>
+          <pre id="users-output"></pre>
+        </div>
+
+        <div class="api-section">
+          <h3>Add New User</h3>
+          <input type="text" id="userName" placeholder="Name" />
+          <input type="email" id="userEmail" placeholder="Email" />
+          <button onclick="addUser()">Add User</button>
+          <pre id="add-output"></pre>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      async function fetchUsers() {
+        try {
+          const response = await fetch("/api/users");
+          const data = await response.json();
+          document.getElementById("users-output").textContent = JSON.stringify(
+            data,
+            null,
+            2
+          );
+        } catch (error) {
+          document.getElementById("users-output").textContent =
+            "Error: " + error.message;
+        }
+      }
+
+      async function addUser() {
+        const name = document.getElementById("userName").value;
+        const email = document.getElementById("userEmail").value;
+
+        if (!name || !email) {
+          alert("Please fill in both fields");
+          return;
+        }
+
+        try {
+          const response = await fetch("/api/users", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ name, email }),
+          });
+          const data = await response.json();
+          document.getElementById("add-output").textContent = JSON.stringify(
+            data,
+            null,
+            2
+          );
+          document.getElementById("userName").value = "";
+          document.getElementById("userEmail").value = "";
+          fetchUsers();
+        } catch (error) {
+          document.getElementById("add-output").textContent =
+            "Error: " + error.message;
+        }
+      }
+    </script>
+  </body>
+</html>
